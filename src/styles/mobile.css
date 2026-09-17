@@ -876,12 +876,14 @@
   :root[data-mfx] .mobile-cta {
     transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom)));
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
   }
 
   :root[data-mfx][data-past-hero="1"]:not([data-scroll="down"]) .mobile-cta {
     transform: none;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 

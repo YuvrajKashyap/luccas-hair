@@ -49,11 +49,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${headingFont.variable} ${bodyFont.variable} ${displayFont.variable}`}
     >
       <body>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <MobileStickyCta />
         <MobileFx />

@@ -164,8 +164,7 @@ export function Footer() {
       <section className="footer-legal">
         <p>© 2024 Lucca&apos;s Hair. All rights reserved.</p>
         <div className="footer-legal__links">
-          <Link href="/faq-policies">Privacy Policy</Link>
-          <Link href="/faq-policies">Terms of Service</Link>
+          <Link href="/faq-policies">FAQ &amp; Policies</Link>
         </div>
         <div className="footer-legal__socials">
           <TrackableLink

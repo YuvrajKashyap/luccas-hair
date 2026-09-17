@@ -20,6 +20,7 @@ export function ServiceCarousel({
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [isPhone, setIsPhone] = useState(false);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -75,6 +76,7 @@ export function ServiceCarousel({
     };
 
     const onMediaChange = () => {
+      setIsPhone(mobile.matches);
       if (mobile.matches && !reduced.matches) {
         paintDepth();
       } else {
@@ -112,7 +114,13 @@ export function ServiceCarousel({
 
   return (
     <>
-      <div ref={scrollerRef} className="home-service-grid">
+      <div
+        ref={scrollerRef}
+        className="home-service-grid"
+        role={isPhone ? "region" : undefined}
+        aria-label={isPhone ? "Service previews" : undefined}
+        tabIndex={isPhone ? 0 : undefined}
+      >
         {children}
       </div>
       <div className="svc-pager">

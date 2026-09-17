@@ -37,6 +37,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   min-height: 100vh;
   background: var(--color-background);
@@ -67,6 +73,22 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-accent);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 /* Phone-only instruments — inert everywhere by default, enabled in mobile.css. */
@@ -2041,7 +2063,7 @@ textarea {
   color: var(--color-accent-strong);
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
   .footer-contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 880px;
