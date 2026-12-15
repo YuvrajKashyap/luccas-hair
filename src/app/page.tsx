@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { backgroundStyle } from "@/lib/background";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import heroBackground from "../../assets/mockups/home/home-landing-background.png";
@@ -11,8 +11,8 @@ import fadesIcon from "../../assets/mockups/home/luccas_service_icons_exact_hq/t
 import groomingIcon from "../../assets/mockups/home/luccas_service_icons_exact_hq/transparent-png/grooming-64.png";
 import kidsSeniorsIcon from "../../assets/mockups/home/luccas_service_icons_exact_hq/transparent-png/kids-seniors-64.png";
 import mensCutsIcon from "../../assets/mockups/home/luccas_service_icons_exact_hq/transparent-png/mens-cuts-64.png";
-import { getBookingHref } from "@/data/business";
-import { services } from "@/data/services";
+import { businessInfo, getBookingHref } from "@/data/business";
+import { haircut, services } from "@/data/services";
 import { getLocalBusinessJsonLd } from "@/lib/seo/local-business-schema";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Icon, type IconName } from "@/components/ui/icons";
@@ -57,10 +57,6 @@ const featureItems: Array<{
   },
 ];
 
-function backgroundStyle(image: { src: string }): CSSProperties {
-  return { "--home-bg-image": `url(${image.src})` } as CSSProperties;
-}
-
 export default function HomePage() {
   return (
     <>
@@ -73,6 +69,10 @@ export default function HomePage() {
           <div className="home-hero__inner">
             <div className="home-hero__content">
               <div className="home-hero__headline">
+                <p className="phone-byline">
+                  {businessInfo.publicPerson} <span>•</span> {businessInfo.city},{" "}
+                  {businessInfo.region}
+                </p>
                 <span className="home-rule" aria-hidden="true" />
                 <h1 className="home-hero__title">Take Care.</h1>
                 <p className="home-hero__script">Brush your hair.</p>
@@ -82,6 +82,12 @@ export default function HomePage() {
                   Bookings by appointment only.
                 </p>
               </div>
+              <Link className="phone-cut" href="/services">
+                <span>Men’s cut</span>
+                <strong>{haircut.price}</strong>
+                <span>{haircut.duration}</span>
+                <Icon name="arrow-right" />
+              </Link>
               <div className="home-hero__action-stack">
                 <div className="home-hero__actions">
                   <TrackableLink
@@ -121,6 +127,11 @@ export default function HomePage() {
                 />
                 <h3>{service.name}</h3>
                 <p>{service.summary}</p>
+                <span className="phone-service-note">
+                  {service.status === "confirmed"
+                    ? service.price + " · " + service.duration
+                    : "Ask Tony about availability"}
+                </span>
               </article>
             ))}
           </ServiceCarousel>
@@ -142,8 +153,8 @@ export default function HomePage() {
               <p className="home-kicker">About Lucca</p>
               <h2>It&apos;s more than a haircut.</h2>
               <p>
-                Lucca&apos;s Hair is built on the belief that confidence starts with
-                self-care. Every cut is personal. Every client matters.
+                Book directly with {businessInfo.publicPerson}, hair stylist and men’s
+                grooming specialist inside Salon Boutique in {businessInfo.city}.
               </p>
               <Link href="/services" className="home-button home-button--secondary">
                 View Services
@@ -184,8 +195,7 @@ export default function HomePage() {
             <p className="home-kicker">Coming Soon</p>
             <h2 id="home-products-heading">Premium Products. Handpicked.</h2>
             <p>
-              Professional-grade hair and grooming products curated by Tony Lucca. Quality
-              you can feel. Results you can see.
+              Ask Tony what to use at home to keep your cut looking sharp between visits.
             </p>
             <TrackableLink
               href="/products"

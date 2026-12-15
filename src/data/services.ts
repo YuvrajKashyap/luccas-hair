@@ -1,16 +1,18 @@
 import type { Service } from "@/types";
 
+export const haircut: Service = {
+  id: "mens-cuts",
+  name: "Men's Cuts",
+  category: "Men's cuts / grooming",
+  summary:
+    "Classic cuts, modern styles, and everything in between. Clean. Precise. Tailored to you.",
+  price: "$20",
+  duration: "20 minutes",
+  status: "confirmed",
+};
+
 export const services: Service[] = [
-  {
-    id: "mens-cuts",
-    name: "Men's Cuts",
-    category: "Men's cuts / grooming",
-    summary:
-      "Classic cuts, modern styles, and everything in between. Clean. Precise. Tailored to you.",
-    price: "$20",
-    duration: "20 minutes",
-    status: "confirmed",
-  },
+  haircut,
   {
     id: "fades",
     name: "Fades",

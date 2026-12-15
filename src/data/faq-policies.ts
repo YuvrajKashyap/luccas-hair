@@ -10,7 +10,7 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "How do I book an appointment?",
         answer:
-          "Use any Book Appointment button to open Tony Lucca's Square booking page. Square handles available times, service selection, and appointment details.",
+          "Tap Book to open Tony Lucca's Square booking page. Square handles available times, service selection, and appointment details.",
         status: "confirmed",
         defaultOpen: true,
       },
@@ -29,13 +29,13 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "Do you accept walk-ins?",
         answer:
-          "Appointments are recommended. Same-day availability may be limited, so booking through Square is the cleanest path.",
+          "Check Square for a time before heading over. For a same-day request, text Tony.",
         status: "tbd",
       },
       {
         question: "What if I'm running late?",
         answer:
-          "Please text or call Tony as soon as you can. Final late-arrival rules are still TBD and will be updated once confirmed.",
+          "Text or call Tony with your expected arrival time so he can let you know if the appointment still works.",
         status: "tbd",
       },
     ],
@@ -48,13 +48,13 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "What is the cancellation policy?",
         answer:
-          "The final cancellation and rescheduling policy is TBD. Please contact Tony if you need to cancel or move an appointment.",
+          "Contact Tony as soon as you know you need to cancel or change your appointment.",
         status: "tbd",
       },
       {
         question: "Is there a no-show fee?",
         answer:
-          "No-show rules are TBD. This page will stay editable until Tony confirms the final policy language.",
+          "Please ask Tony about any fees before booking. If you can’t make it, let him know as soon as possible.",
         status: "tbd",
       },
     ],
@@ -67,13 +67,13 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "How do I pay?",
         answer:
-          "Payment details are handled through Tony and Square. Final payment policy language is TBD.",
+          "Check your Square appointment details or ask Tony which payment methods he accepts.",
         status: "tbd",
       },
       {
         question: "Are prices final?",
         answer:
-          "The confirmed current service is Cuts at $20 for 20 minutes. Placeholder services and starting-at prices are not final until Tony confirms them.",
+          "A cut is $20. For any additional service, check the price with Tony before your visit.",
         status: "confirmed",
       },
     ],
@@ -84,15 +84,14 @@ export const faqPolicySections: FaqPolicyCategory[] = [
     icon: "scissors",
     items: [
       {
-        question: "What services are confirmed?",
-        answer:
-          "The confirmed current Square service is Cuts, listed at $20 for 20 minutes.",
+        question: "What can I book online?",
+        answer: "Choose Cuts on Square for a 20-minute haircut.",
         status: "confirmed",
       },
       {
         question: "Where can I see service details?",
         answer:
-          "Visit the Services page for the current menu. Anything marked as placeholder or TBD should not be treated as final.",
+          "Visit Services to see the menu. Text Tony to check availability for anything beyond a cut.",
         status: "confirmed",
       },
     ],
@@ -105,7 +104,7 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "Can I buy products online?",
         answer:
-          "Products are planned for the future, but live checkout is not available yet. Product names, pricing, inventory, fulfillment, and return rules are TBD.",
+          "Online orders aren’t available yet. You can still ask Tony for a recommendation during your visit.",
         status: "tbd",
       },
       {

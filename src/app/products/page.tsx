@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+import { contactLinks } from "@/data/business";
+import { TrackableLink } from "@/components/ui/trackable-link";
+import { backgroundStyle } from "@/lib/background";
 import productsBackground from "../../../assets/mockups/products/products-background-asset.png";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -9,15 +11,12 @@ export const metadata = createPageMetadata({
   path: "/products",
 });
 
-function productsPageStyle(): CSSProperties {
-  return {
-    "--products-hero-image": `url(${productsBackground.src})`,
-  } as CSSProperties;
-}
-
 export default function ProductsPage() {
   return (
-    <div className="products-page" style={productsPageStyle()}>
+    <div
+      className="products-page"
+      style={backgroundStyle(productsBackground, "--products-hero-image")}
+    >
       <section className="products-hero" aria-label="Lucca's Hair product preview" />
 
       <section className="products-coming-soon" aria-labelledby="products-heading">
@@ -30,11 +29,17 @@ export default function ProductsPage() {
           </h1>
           <span className="products-title-rule" aria-hidden="true" />
           <p className="products-coming-soon__copy">
-            We&apos;re working behind the scenes to bring you <br />
-            premium grooming products that live up <br />
-            to the standards you know and trust.
+            Looking for the right finish for your cut? Ask Tony which products suit your
+            hair and how to use them.
           </p>
-          <p className="products-stay-tuned">Stay tuned.</p>
+          <TrackableLink
+            href={contactLinks.text}
+            eventName="product_interest_click"
+            metadata={{ placement: "products_recommendation" }}
+            className="home-button home-button--secondary"
+          >
+            Ask about products
+          </TrackableLink>
         </div>
       </section>
     </div>

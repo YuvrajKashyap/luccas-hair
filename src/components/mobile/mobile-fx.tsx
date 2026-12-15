@@ -23,7 +23,6 @@ const REVEAL_GROUPS: Array<[effect: string, selector: string]> = [
   ],
   ["unseal", ".home-image-panel__content"],
   ["focus", ".home-products__content"],
-  ["slide", ".home-feature-item"],
   [
     "rise",
     ".services-offer .services-kicker, .services-offer h2, .services-offer .services-title-rule",
@@ -104,21 +103,19 @@ export function MobileFx() {
     }
 
     // --- scroll instruments -------------------------------------------------
-    // One rAF per scroll frame drives the progress hairline plus two html
-    // attributes the CSS keys off: data-scroll (down = collapse chrome) and
-    // data-past-hero (dock only appears after the hero CTA has scrolled by).
     let progressRaf = 0;
+    delete root.dataset.scroll;
     let lastY = window.scrollY;
     const paintScroll = () => {
       progressRaf = 0;
       const y = window.scrollY;
+      const max = root.scrollHeight - window.innerHeight;
       const bar = barRef.current;
       if (bar) {
-        const max = root.scrollHeight - window.innerHeight;
         bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       }
-      root.dataset.pastHero = y > window.innerHeight * 0.55 ? "1" : "0";
-      const nearBottom = window.innerHeight + y >= root.scrollHeight - 140;
+
+      const nearBottom = y >= max - 140;
       const delta = y - lastY;
       if (Math.abs(delta) > 6) {
         root.dataset.scroll = delta > 0 && y > 220 && !nearBottom ? "down" : "up";

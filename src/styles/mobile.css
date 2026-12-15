@@ -4,13 +4,20 @@
  * approved desktop presentation remains unchanged.
  */
 
+.phone-byline,
+.phone-cut,
+.phone-service-note {
+  display: none;
+}
+
 @media (max-width: 680px) {
   :root {
     --mobile-gutter: 20px;
-    --mobile-header-height: 112px;
+    --mobile-header-height: 100px;
   }
 
   html {
+    scroll-padding-bottom: calc(100px + env(safe-area-inset-bottom));
     scroll-padding-top: calc(var(--mobile-header-height) + 12px);
   }
 
@@ -28,7 +35,7 @@
 
   .site-header__inner {
     grid-template-columns: 1fr auto;
-    grid-template-rows: 68px 44px;
+    grid-template-rows: 56px 44px;
     gap: 0 14px;
     height: var(--mobile-header-height);
     padding: 0 var(--mobile-gutter);
@@ -36,22 +43,10 @@
 
   .site-header .lucca-logo-link {
     align-self: center;
-  }
-
-  .site-header__actions {
-    justify-self: end;
-  }
-
-  .site-header__book {
-    width: 42px;
-    min-height: 42px;
-    padding: 0;
-    border-color: #efb05a;
-  }
-
-  .site-header__book svg {
-    width: 17px;
-    height: 17px;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
   }
 
   .site-nav {
@@ -70,7 +65,7 @@
     justify-content: center;
     min-height: 44px;
     padding: 0;
-    font-size: 0.57rem;
+    font-size: 0.67rem;
     letter-spacing: 0.13em;
   }
 
@@ -92,66 +87,127 @@
   }
 
   .home-hero {
-    min-height: min(650px, calc(100svh - var(--mobile-header-height)));
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.12) 0%,
-        rgba(0, 0, 0, 0.16) 34%,
-        #050505 100%
-      ),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.02) 84%),
-      var(--home-bg-image);
-    /* Keep the window mascot and wordmark in the tall phone crop. */
-    background-position: 26% center;
+    --room: calc(
+      100svh - var(--mobile-header-height) - env(safe-area-inset-top) -
+        env(safe-area-inset-bottom)
+    );
+    position: relative;
+    display: grid;
+    height: auto;
+    min-height: clamp(465px, var(--room), 840px);
+    background: #080705;
+    isolation: isolate;
   }
-
+  .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 clamp(185px, 31%, 235px);
+    z-index: -1;
+    background:
+      linear-gradient(180deg, transparent 40%, rgba(8, 7, 5, 0.35) 53%, #080705 64%),
+      var(--phone-image) 21.5% center/cover;
+  }
   .home-hero__inner {
-    align-items: flex-end;
-    padding: 0 var(--mobile-gutter) 28px;
+    height: auto;
+    align-self: end;
+    padding: 0 var(--mobile-gutter) clamp(99px, 13svh, 128px);
   }
-
   .home-hero__content {
-    display: flex;
     width: 100%;
     margin: 0;
-    flex-direction: column;
-    gap: 24px;
+    text-align: center;
   }
-
   .home-hero__headline {
     position: static;
     width: 100%;
     max-width: none;
   }
-
-  .home-hero__title {
-    font-size: clamp(3.25rem, 15vw, 4.2rem);
-    line-height: 0.84;
+  .home-hero__action-stack,
+  .home-hero__copy,
+  .home-rule,
+  .home-feature-strip,
+  .home-image-panel--book {
+    display: none;
   }
-
+  .phone-byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 clamp(12px, 2svh, 22px);
+    color: #ebc589;
+    font: 600 clamp(0.6rem, 2.7vw, 0.76rem) var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .phone-byline span {
+    font-size: 0.75em;
+  }
+  .home-hero__title {
+    font-size: min(22vw, 10.6svh, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.015em;
+  }
   .home-hero__script {
-    margin-top: 8px;
-    font-size: clamp(1.85rem, 8.5vw, 2.35rem);
+    margin: 0;
+    color: #efc88f;
+    font-size: min(11vw, 5.6svh, 3.25rem);
+    line-height: 1.1;
     white-space: normal;
   }
-
-  .home-hero__copy {
-    margin-top: 16px;
-    font-size: 0.76rem;
-    line-height: 1.65;
+  .phone-cut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    margin: clamp(10px, 3svh, 30px) auto 0;
+    border-block: 1px solid #dfb87842;
+    min-height: 49px;
+    padding: 0 10px;
+    color: #f7efe3;
+    font: 500 0.84rem var(--font-body);
+    text-decoration: none;
   }
-
-  .home-hero__actions {
-    display: grid;
-    grid-template-columns: 1fr 0.78fr;
-    gap: 10px;
+  .phone-cut strong {
+    color: #f5c680;
+    font-size: 1rem;
   }
-
-  .home-hero__actions .home-button {
-    width: 100%;
-    padding-right: 10px;
-    padding-left: 10px;
+  .phone-cut svg {
+    width: 17px;
+    height: 17px;
+    color: #efbd74;
+    transition: transform 0.18s;
+  }
+  .phone-cut:active svg {
+    transform: translateX(4px);
+  }
+  .phone-service-note {
+    display: block;
+    color: #efbd74;
+    font-size: 0.8rem;
+    margin-top: 12px;
+  }
+  .home-image-panel--about,
+  .home-products,
+  .products-page,
+  .faq-policies-hero {
+    --selected-phone-image: var(--phone-image);
+  }
+  .footer-link-grid a,
+  .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .products-coming-soon__inner .home-button {
+    margin-top: 22px;
+  }
+  :root[data-mfx][data-scroll="down"] .site-header .lucca-logo-link:focus-visible {
+    opacity: 1;
+  }
+  :root[data-mfx][data-scroll="down"] .site-header:has(:focus-visible) {
+    transform: none;
   }
 
   .home-services {
@@ -259,19 +315,9 @@
     width: 100%;
   }
 
-  .home-feature-item {
-    min-height: 104px;
-    padding: 24px var(--mobile-gutter);
-  }
-
-  .home-feature-item svg {
-    width: 44px;
-    height: 44px;
-  }
-
   .services-hero,
   .services-hero__inner {
-    min-height: min(590px, calc(100svh - var(--mobile-header-height)));
+    min-height: clamp(230px, 36svh, 350px);
   }
 
   .services-hero__shade {
@@ -284,7 +330,7 @@
   }
 
   .services-hero__inner {
-    padding: 0 var(--mobile-gutter) 48px;
+    padding: 32px var(--mobile-gutter);
   }
 
   .services-hero__content {
@@ -304,12 +350,15 @@
   }
 
   .services-offer {
-    padding: 50px var(--mobile-gutter) 34px;
+    padding: 28px var(--mobile-gutter) 34px;
   }
 
-  .services-offer h2 {
-    font-size: 2.1rem;
-    line-height: 1.05;
+  .services-offer h2,
+  .services-offer .services-title-rule {
+    display: none;
+  }
+  .services-offer .services-kicker {
+    margin-bottom: 22px;
   }
 
   .services-card-grid {
@@ -318,12 +367,16 @@
   }
 
   .services-card {
-    min-height: 250px;
+    display: grid;
+    min-height: 215px;
     border-color: rgba(216, 155, 60, 0.32);
   }
 
   .services-card__content {
-    padding: 24px;
+    position: relative;
+    inset: auto;
+    padding: 20px;
+    align-self: end;
   }
 
   .services-card__content h3 {
@@ -361,7 +414,7 @@
   }
 
   .products-hero {
-    height: min(500px, 60svh);
+    height: min(380px, 40svh);
     background-position: 54% center;
   }
 
@@ -389,7 +442,7 @@
 
   .faq-policies-hero,
   .faq-policies-hero__inner {
-    min-height: min(540px, calc(100svh - var(--mobile-header-height)));
+    min-height: clamp(240px, 36svh, 350px);
   }
 
   .faq-policies-hero {
@@ -397,7 +450,7 @@
   }
 
   .faq-policies-hero__inner {
-    padding: 0 var(--mobile-gutter) 48px;
+    padding: 32px var(--mobile-gutter);
   }
 
   .faq-policies-hero__content {
@@ -406,7 +459,7 @@
 
   .faq-policies-hero h1 {
     max-width: 340px;
-    font-size: clamp(2.65rem, 13vw, 3.35rem);
+    font-size: min(11.3vw, 3rem);
     line-height: 0.96;
   }
 
@@ -438,17 +491,20 @@
   .faq-policy-question__summary {
     min-height: 62px;
     padding: 0 4px;
-    font-size: 0.76rem;
+    font-size: 0.89rem;
     line-height: 1.45;
   }
 
+  .faq-policy-question__answer > span {
+    display: none;
+  }
   .faq-policy-question__answer {
     padding: 2px 4px 22px 28px;
   }
 
   .faq-policy-question__answer p {
-    font-size: 0.78rem;
-    line-height: 1.75;
+    font-size: 0.9rem;
+    line-height: 1.65;
   }
 
   .faq-policies-help-card {
@@ -470,7 +526,7 @@
   }
 
   .book-hero__inner {
-    padding: 0 var(--mobile-gutter) 48px;
+    padding: 32px var(--mobile-gutter);
   }
 
   .book-hero__content {
@@ -591,7 +647,7 @@
   .footer-contact-item span,
   .footer-main p,
   .footer-main a {
-    font-size: 0.73rem;
+    font-size: 0.86rem;
     line-height: 1.65;
   }
 
@@ -599,6 +655,17 @@
     gap: 28px;
   }
 
+  .footer-contact-item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-main__grid .footer-column--split + .footer-column--split,
+  .footer-book,
+  .footer-legal__links,
+  .footer-legal__socials {
+    display: none;
+  }
   .footer-brand {
     padding-bottom: 4px;
   }
@@ -648,29 +715,21 @@
     --mobile-gutter: 18px;
   }
 
-  .home-hero__actions {
-    grid-template-columns: 1fr;
-  }
-
   .home-service-grid {
     grid-template-columns: none;
     grid-auto-columns: 82vw;
   }
 
   .products-hero {
-    height: 420px;
+    height: clamp(195px, 30svh, 345px);
   }
 
   .products-coming-soon {
-    padding-top: 50px;
+    padding-top: 30px;
   }
 
   .products-coming-soon h1 {
     font-size: 2.25rem;
-  }
-
-  .footer-link-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -713,7 +772,7 @@
     transition: transform 480ms var(--mfx-ease);
   }
 
-  /* One CTA on first paint: the dock and hero own booking on phones. */
+  /* The dock owns booking from first paint. */
   .site-header__actions {
     display: none;
   }
@@ -729,7 +788,7 @@
   /* Collapsing chrome: scrolling down slides the logo row out of the frame
      (pure transform, no reflow), leaving the slim nav rail pinned on top. */
   :root[data-mfx][data-scroll="down"] .site-header {
-    transform: translateY(-68px);
+    transform: translateY(-56px);
   }
 
   :root[data-mfx][data-scroll="down"] .site-header .lucca-logo-link {
@@ -803,10 +862,6 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
-  .site-header__book {
-    border-radius: 11px;
-  }
-
   /* --- scroll progress hairline ------------------------------------------ */
 
   :root[data-mfx] .mfx-progress {
@@ -854,6 +909,8 @@
   /* --- floating glass dock ------------------------------------------------ */
 
   .mobile-cta {
+    max-width: 480px;
+    margin-inline: auto;
     right: 14px;
     bottom: calc(12px + env(safe-area-inset-bottom));
     left: 14px;
@@ -871,18 +928,11 @@
       opacity 360ms ease;
   }
 
-  /* The dock waits offstage until the hero CTA has scrolled past, ducks
-     while scrolling down, and glides back the moment the reader scrolls up. */
-  :root[data-mfx] .mobile-cta {
-    transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom)));
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  :root[data-mfx][data-past-hero="1"]:not([data-scroll="down"]) .mobile-cta {
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
+  .mobile-cta .home-button {
+    padding: 0 6px;
+    gap: 7px;
+    letter-spacing: 0.055em;
+    font-size: clamp(0.64rem, 2.8vw, 0.78rem);
   }
 
   .mobile-cta__inner {
@@ -893,20 +943,6 @@
   .mobile-cta .home-button {
     min-height: 52px;
     border-radius: 13px;
-  }
-
-  /* --- hero: real bottom anchoring, no dead zone --------------------------- */
-
-  /* The desktop rule keeps an explicit vw-based height that collapses on
-     phones, so the inner flex container never filled the section and the
-     content floated with dead space below it. Pin the height explicitly. */
-  .home-hero {
-    height: min(650px, calc(100svh - var(--mobile-header-height)));
-    min-height: 500px;
-  }
-
-  .home-hero__inner {
-    padding-bottom: 34px;
   }
 
   /* --- home services: centered snap carousel + pager rail ----------------- */
@@ -940,20 +976,6 @@
     line-height: 1.7;
   }
 
-  .home-feature-item {
-    min-height: 0;
-    padding: 22px var(--mobile-gutter);
-  }
-
-  .home-feature-item h3 {
-    font-size: 0.74rem;
-  }
-
-  .home-feature-item p {
-    font-size: 0.76rem;
-    line-height: 1.6;
-  }
-
   .svc-pager {
     display: flex;
     justify-content: center;
@@ -963,7 +985,7 @@
 
   .svc-pager__dot {
     position: relative;
-    width: 36px;
+    width: 44px;
     height: 44px;
     padding: 0;
     border: 0;
@@ -1063,25 +1085,12 @@
 
   /* --- hero load choreography ---------------------------------------------- */
 
-  :root[data-mfx] .home-rule {
-    animation: mfxRuleDraw 800ms var(--mfx-ease) both 80ms;
-    transform-origin: left center;
-  }
-
   :root[data-mfx] .home-hero__title {
-    animation: mfxHeroFocus 1000ms var(--mfx-ease) both 160ms;
+    animation: mfxHeroFocus 550ms var(--mfx-ease) both;
   }
 
   :root[data-mfx] .home-hero__script {
-    animation: mfxHeroRise 900ms var(--mfx-ease) both 340ms;
-  }
-
-  :root[data-mfx] .home-hero__copy {
-    animation: mfxHeroRise 900ms var(--mfx-ease) both 480ms;
-  }
-
-  :root[data-mfx] .home-hero__actions {
-    animation: mfxHeroRise 950ms var(--mfx-ease) both 620ms;
+    animation: mfxHeroRise 550ms var(--mfx-ease) both 90ms;
   }
 
   :root[data-mfx] .services-hero__content > *,
@@ -1339,6 +1348,7 @@
 
 @media (prefers-reduced-motion: reduce) and (max-width: 680px) {
   .mobile-cta,
+  .phone-cut svg,
   .home-button,
   .site-nav__link,
   .svc-pager__dot::before {

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { backgroundStyle } from "@/lib/background";
 import policyHeroBackground from "../../../assets/mockups/faq-policies/asset.png";
 import { contactLinks } from "@/data/business";
 import { faqPolicySections } from "@/data/faq-policies";
@@ -14,10 +14,6 @@ export const metadata = createPageMetadata({
   path: "/faq-policies",
 });
 
-function backgroundStyle(image: { src: string }): CSSProperties {
-  return { "--faq-policy-hero-bg": `url(${image.src})` } as CSSProperties;
-}
-
 export default function FaqPoliciesPage() {
   return (
     <div className="faq-policies-page">
@@ -27,7 +23,7 @@ export default function FaqPoliciesPage() {
       />
       <section
         className="faq-policies-hero"
-        style={backgroundStyle(policyHeroBackground)}
+        style={backgroundStyle(policyHeroBackground, "--faq-policy-hero-bg")}
         aria-labelledby="faq-policies-heading"
       >
         <div className="faq-policies-hero__inner">

@@ -11,6 +11,7 @@ import heroInteriorImage from "../../../assets/mockups/services/services-hero-in
 import plantImage from "../../../assets/mockups/services/services-plant-detail.jpg";
 import windowLogoImage from "../../../assets/mockups/services/services-window-logo-hero-bg.jpg";
 import blackMarbleTexture from "../../../assets/mockups/services/texture-black-marble.jpg";
+import { haircut } from "@/data/services";
 import { getBookingHref } from "@/data/business";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Icon } from "@/components/ui/icons";
@@ -30,8 +31,7 @@ type MockupImage = {
 type ServiceCard = {
   name: string;
   description: string;
-  price: string;
-  priceNote?: string;
+  booking?: typeof haircut;
   image: MockupImage;
   position: string;
   size?: string;
@@ -41,46 +41,37 @@ const serviceCards: ServiceCard[] = [
   {
     name: "Haircut",
     description: "Classic or modern cuts tailored to your style.",
-    price: "$20",
+    booking: haircut,
     image: haircutImage,
     position: "center 42%",
   },
   {
     name: "Fade",
     description: "Clean, sharp fades that elevate your look.",
-    price: "FREE",
-    priceNote: "Comes with the haircut",
     image: fadeImage,
     position: "center 43%",
   },
   {
     name: "Beard Trim",
     description: "Shape, define, and maintain your beard.",
-    price: "FREE",
-    priceNote: "Comes with the haircut",
     image: beardTrimImage,
     position: "center 44%",
   },
   {
     name: "Facial",
     description: "Deep cleanse and skin revitalization.",
-    price: "$20",
     image: facialImage,
     position: "center 42%",
   },
   {
     name: "Styling",
     description: "Professional styling for any occasion.",
-    price: "FREE",
-    priceNote: "Comes with the haircut",
     image: stylingImage,
     position: "center center",
   },
   {
     name: "Kids Cut",
     description: "Precision cuts for the little ones.",
-    price: "FREE",
-    priceNote: "Comes with the haircut",
     image: kidsCutImage,
     position: "center center",
   },
@@ -109,20 +100,22 @@ const servicesJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Services at Lucca's Hair",
-  itemListElement: serviceCards.map((service, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Service",
-      name: service.name,
-      description: service.description,
-      provider: {
-        "@type": "HairSalon",
-        name: "Lucca's Hair",
+  itemListElement: serviceCards
+    .filter((service) => service.booking?.status === "confirmed")
+    .map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        name: service.name,
+        description: service.description,
+        provider: {
+          "@type": "HairSalon",
+          name: "Lucca's Hair",
+        },
+        areaServed: "The Colony, TX",
       },
-      areaServed: "The Colony, TX",
-    },
-  })),
+    })),
 };
 
 export default function ServicesPage() {
@@ -156,9 +149,7 @@ export default function ServicesPage() {
             <p className="services-kicker">Premium Care. Personalized For You.</p>
             <h1 id="services-heading">Services</h1>
             <p>
-              Expert cuts. Timeless style.
-              <br />
-              Tailored to you.
+              Men’s cut · {haircut.price} · {haircut.duration}
             </p>
           </div>
         </div>
@@ -185,8 +176,14 @@ export default function ServicesPage() {
                   <h3>{service.name}</h3>
                   <p>{service.description}</p>
                   <div className="services-card__price">
-                    <strong>{service.price}</strong>
-                    {service.priceNote ? <span>{service.priceNote}</span> : null}
+                    {service.booking?.status === "confirmed" ? (
+                      <>
+                        <strong>{service.booking.price}</strong>
+                        <span>{service.booking.duration}</span>
+                      </>
+                    ) : (
+                      <strong>Ask Tony about availability</strong>
+                    )}
                   </div>
                 </div>
               </article>
