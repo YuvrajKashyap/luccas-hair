@@ -130,7 +130,7 @@ export default function HomePage() {
                 <span className="phone-service-note">
                   {service.status === "confirmed"
                     ? service.price + " · " + service.duration
-                    : "Ask Tony about availability"}
+                    : "Ask Lucca about availability"}
                 </span>
               </article>
             ))}
@@ -195,7 +195,7 @@ export default function HomePage() {
             <p className="home-kicker">Coming Soon</p>
             <h2 id="home-products-heading">Premium Products. Handpicked.</h2>
             <p>
-              Ask Tony what to use at home to keep your cut looking sharp between visits.
+              Ask Lucca what to use at home to keep your cut looking sharp between visits.
             </p>
             <TrackableLink
               href="/products"

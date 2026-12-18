@@ -23,19 +23,19 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "Can I reschedule my appointment?",
         answer:
-          "Use your Square appointment details when available, or contact Tony directly if you need help changing your time.",
+          "Use your Square appointment details when available, or contact Lucca directly if you need help changing your time.",
         status: "tbd",
       },
       {
         question: "Do you accept walk-ins?",
         answer:
-          "Check Square for a time before heading over. For a same-day request, text Tony.",
+          "Check Square for a time before heading over. For a same-day request, text Lucca.",
         status: "tbd",
       },
       {
         question: "What if I'm running late?",
         answer:
-          "Text or call Tony with your expected arrival time so he can let you know if the appointment still works.",
+          "Text or call Lucca with your expected arrival time so he can let you know if the appointment still works.",
         status: "tbd",
       },
     ],
@@ -48,13 +48,13 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "What is the cancellation policy?",
         answer:
-          "Contact Tony as soon as you know you need to cancel or change your appointment.",
+          "Contact Lucca as soon as you know you need to cancel or change your appointment.",
         status: "tbd",
       },
       {
         question: "Is there a no-show fee?",
         answer:
-          "Please ask Tony about any fees before booking. If you can’t make it, let him know as soon as possible.",
+          "Please ask Lucca about any fees before booking. If you can’t make it, let him know as soon as possible.",
         status: "tbd",
       },
     ],
@@ -67,14 +67,8 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "How do I pay?",
         answer:
-          "Check your Square appointment details or ask Tony which payment methods he accepts.",
+          "Check your Square appointment details or ask Lucca which payment methods he accepts.",
         status: "tbd",
-      },
-      {
-        question: "Are prices final?",
-        answer:
-          "A cut is $20. For any additional service, check the price with Tony before your visit.",
-        status: "confirmed",
       },
     ],
   },
@@ -91,7 +85,7 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "Where can I see service details?",
         answer:
-          "Visit Services to see the menu. Text Tony to check availability for anything beyond a cut.",
+          "Visit Services to see the menu. Text Lucca to check availability for anything beyond a cut.",
         status: "confirmed",
       },
     ],
@@ -104,11 +98,11 @@ export const faqPolicySections: FaqPolicyCategory[] = [
       {
         question: "Can I buy products online?",
         answer:
-          "Online orders aren’t available yet. You can still ask Tony for a recommendation during your visit.",
+          "Online orders aren’t available yet. You can still ask Lucca for a recommendation during your visit.",
         status: "tbd",
       },
       {
-        question: "Can I ask Tony about products?",
+        question: "Can I ask Lucca about products?",
         answer:
           "Yes. Use the text option or ask during your appointment for product recommendations.",
         status: "confirmed",

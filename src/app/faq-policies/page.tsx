@@ -85,7 +85,7 @@ export default function FaqPoliciesPage() {
               <p>Still have questions?</p>
               <h2>We&apos;re here to help.</h2>
               <span>
-                If you cannot find the answer you&apos;re looking for, text Tony and
+                If you cannot find the answer you&apos;re looking for, text Lucca and
                 he&apos;ll help you with the next step.
               </span>
             </div>
@@ -94,9 +94,9 @@ export default function FaqPoliciesPage() {
               eventName="text_click"
               metadata={{ placement: "faq_policy_help_card" }}
               className="home-button home-button--secondary faq-policies-help-card__button"
-              ariaLabel="Text Tony with a question"
+              ariaLabel="Text Lucca with a question"
             >
-              <span>Text Tony</span>
+              <span>Text Lucca</span>
               <Icon name="arrow-right" />
             </TrackableLink>
           </article>

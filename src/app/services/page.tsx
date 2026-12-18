@@ -182,7 +182,7 @@ export default function ServicesPage() {
                         <span>{service.booking.duration}</span>
                       </>
                     ) : (
-                      <strong>Ask Tony about availability</strong>
+                      <strong>Ask Lucca about availability</strong>
                     )}
                   </div>
                 </div>

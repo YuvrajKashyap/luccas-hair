@@ -34,7 +34,7 @@ const bookingSteps = [
 const bookingFaqs = [
   {
     question: "What if I need to cancel or reschedule?",
-    answer: "Use Square or contact Tony directly if your appointment needs to change.",
+    answer: "Use Square or contact Lucca directly if your appointment needs to change.",
   },
   {
     question: "Do I need to pay a deposit?",
@@ -46,7 +46,7 @@ const bookingFaqs = [
   },
   {
     question: "What payment methods do you accept?",
-    answer: "Payment details are handled through Square or directly with Tony.",
+    answer: "Payment details are handled through Square or directly with Lucca.",
   },
 ] as const;
 
@@ -148,7 +148,7 @@ export default function BookPage() {
       <section
         className="book-question-cta"
         style={backgroundStyle("--book-contact-bg", contactBackground)}
-        aria-label="Text Tony with questions"
+        aria-label="Text Lucca with questions"
       >
         <div className="book-question-cta__media" aria-hidden="true" />
         <div className="book-question-cta__content">

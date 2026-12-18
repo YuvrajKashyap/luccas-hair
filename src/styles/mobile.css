@@ -667,6 +667,7 @@
     display: none;
   }
   .footer-brand {
+    justify-content: center;
     padding-bottom: 4px;
   }
 

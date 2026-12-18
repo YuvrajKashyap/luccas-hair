@@ -98,7 +98,7 @@ export function Footer() {
               <Icon name="instagram" className="footer-contact-item__icon" />
             </TrackableLink>
             <div>
-              <p className="footer-kicker">Follow Tony</p>
+              <p className="footer-kicker">Follow Lucca</p>
               <p>{businessInfo.instagramHandle}</p>
               <p>Stay up to date on styles, news, and product drops.</p>
               <TrackableLink

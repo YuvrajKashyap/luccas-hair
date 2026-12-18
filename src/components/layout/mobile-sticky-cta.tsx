@@ -13,20 +13,18 @@ export function MobileStickyCta() {
           eventName="booking_click"
           metadata={{ placement: "mobile_sticky_cta" }}
           className="home-button home-button--primary mobile-cta__book"
-          ariaLabel="Book with Tony on Square"
         >
           <Icon name="calendar" />
-          <span>Book with Tony</span>
+          <span>Book</span>
         </TrackableLink>
         <TrackableLink
           href={contactLinks.text}
           eventName="text_click"
           metadata={{ placement: "mobile_sticky_cta" }}
           className="home-button home-button--secondary mobile-cta__text"
-          ariaLabel="Text Tony"
         >
           <Icon name="message" />
-          <span>Text Tony</span>
+          <span>Text</span>
         </TrackableLink>
       </div>
     </div>

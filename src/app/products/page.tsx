@@ -29,7 +29,7 @@ export default function ProductsPage() {
           </h1>
           <span className="products-title-rule" aria-hidden="true" />
           <p className="products-coming-soon__copy">
-            Looking for the right finish for your cut? Ask Tony which products suit your
+            Looking for the right finish for your cut? Ask Lucca which products suit your
             hair and how to use them.
           </p>
           <TrackableLink
