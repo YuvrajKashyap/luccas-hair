@@ -1,15 +1,14 @@
 import type { CSSProperties } from "react";
 import heroBackground from "../../../assets/mockups/book/book-hero-bg-clean.png";
 import contactBackground from "../../../assets/mockups/book/book-contact-barber-photo.png";
-import { contactLinks, getSquareBookingHref } from "@/data/business";
+import { businessInfo, contactLinks, getSquareBookingHref } from "@/data/business";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Icon } from "@/components/ui/icons";
 import { TrackableLink } from "@/components/ui/trackable-link";
 
 export const metadata = createPageMetadata({
   title: "Book an Appointment",
-  description:
-    "Book your next haircut with Tony Lucca at Lucca's Hair in The Colony, TX. Pick a service, choose a time, and confirm online in a few clicks through Square.",
+  description: `Book your next haircut with ${businessInfo.publicPerson} in The Colony, TX. Pick a service, choose a time, and confirm online in a few clicks through Square.`,
   path: "/book",
 });
 

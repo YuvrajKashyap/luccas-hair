@@ -12,15 +12,14 @@ import plantImage from "../../../assets/mockups/services/services-plant-detail.j
 import windowLogoImage from "../../../assets/mockups/services/services-window-logo-hero-bg.jpg";
 import blackMarbleTexture from "../../../assets/mockups/services/texture-black-marble.jpg";
 import { haircut } from "@/data/services";
-import { getBookingHref } from "@/data/business";
+import { businessInfo, getBookingHref } from "@/data/business";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Icon } from "@/components/ui/icons";
 import { TrackableLink } from "@/components/ui/trackable-link";
 
 export const metadata = createPageMetadata({
   title: "Services & Prices",
-  description:
-    "Haircuts, fades, beard trims, facials, styling, and kids cuts from Tony Lucca in The Colony, TX. See prices and book your appointment online through Square.",
+  description: `Haircuts, fades, beard trims, facials, styling, and kids cuts from ${businessInfo.publicPerson} in The Colony, TX. See prices and book your appointment online through Square.`,
   path: "/services",
 });
 

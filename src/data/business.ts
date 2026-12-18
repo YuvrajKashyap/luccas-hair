@@ -6,7 +6,7 @@ export const instagramUrl = "https://www.instagram.com/luccahairco/";
 
 export const businessInfo = {
   name: "Lucca's Hair",
-  publicPerson: "Tony Lucca",
+  publicPerson: "Lucca",
   specialty: "Hair stylist and men's grooming specialist",
   locationLabel: "Inside Salon Boutique",
   streetAddress: "5701 E SH-121 Access Rd",

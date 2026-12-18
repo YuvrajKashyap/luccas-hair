@@ -1,3 +1,4 @@
+import { businessInfo } from "@/data/business";
 import type { FaqPolicyCategory, FaqPolicyItem } from "@/types";
 
 export const faqPolicySections: FaqPolicyCategory[] = [
@@ -9,8 +10,7 @@ export const faqPolicySections: FaqPolicyCategory[] = [
     items: [
       {
         question: "How do I book an appointment?",
-        answer:
-          "Tap Book to open Tony Lucca's Square booking page. Square handles available times, service selection, and appointment details.",
+        answer: `Tap Book to open ${businessInfo.publicPerson}'s Square booking page. Square handles available times, service selection, and appointment details.`,
         status: "confirmed",
         defaultOpen: true,
       },

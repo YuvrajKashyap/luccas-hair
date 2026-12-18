@@ -29,7 +29,7 @@ Use `docs/mockup-plan.md` as the source for mockup order, asset extraction notes
 
 ## Phone review, 2026-12-15
 
-The existing storefront artwork and typography carry over to a centered portrait layout through 680px. Keep the illustrated barber clear of the headline and show Tony Lucca, the city, cut price and duration above the persistent Book and Text controls. Center the illustrated footer logo above Quick Links on phones. The booking control goes straight to Square, including before hydration. The existing desktop booking flow is unchanged.
+The existing storefront artwork and typography carry over to a centered portrait layout through 680px. Keep the illustrated barber clear of the headline and show Lucca, the city, cut price and duration above the persistent Book and Text controls. Center the illustrated footer logo above Quick Links on phones. The booking control goes straight to Square, including before hydration. The existing desktop booking flow is unchanged.
 
 In-app browser checks covered 320 × 568, 390 × 844 and 430 × 932, plus a desktop navigation check. The price link opened Services, carousel buttons changed cards, FAQ expanded, and the sticky link opened Lucca on Square with Cuts listed at $20 for 20 minutes. No appointment was created. The optimized home hero returned 53,326 bytes as WebP locally. Lint, typecheck and production build passed.
 
@@ -37,4 +37,4 @@ Before launch, check physical iPhone and Android touch scrolling, safe areas and
 
 ## Public copy, 2026-12-18
 
-Use Lucca for short references and retain Tony Lucca for the full name, including in accessible labels and metadata. Keep the final-price question out of the FAQ.
+Use Lucca alone for every public reference to the stylist, including in accessible labels and metadata. Keep the final-price question out of the FAQ.

@@ -42,7 +42,7 @@ Do not fabricate business details, services, photos, testimonials, ratings, poli
 - Repo name: `luccas-hair`
 - Current project type: real local business website, currently in planning and pre-implementation.
 - Public client brand: Lucca's Hair.
-- Public person: Tony Lucca.
+- Public display name: Lucca. Use Lucca alone in all public copy, labels, metadata and structured data.
 - Business category: hair stylist and men's grooming specialist.
 - Local market: The Colony, TX.
 
@@ -95,7 +95,7 @@ Every major page should make booking clear, easy, and trustworthy.
 These facts are confirmed enough to use in product planning and implementation unless the user later corrects them:
 
 - Public brand name: Lucca's Hair.
-- Public person: Tony Lucca.
+- Public display name: Lucca. Use Lucca alone in all public copy, labels, metadata and structured data.
 - Best public role or title: Hair Stylist & Men's Grooming Specialist.
 - Location: inside Salon Boutique.
 - Address: 5701 E SH-121 Access Rd, Suite TBD, The Colony, TX.
@@ -1330,7 +1330,7 @@ Target natural keyword themes:
 
 - Hair stylist in The Colony.
 - Men's haircut in The Colony.
-- Tony Lucca.
+- Lucca.
 - Lucca's Hair.
 - Salon Boutique.
 - Men's grooming in The Colony.

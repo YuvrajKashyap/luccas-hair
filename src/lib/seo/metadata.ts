@@ -3,8 +3,7 @@ import { businessInfo, getDisplayAddress } from "@/data/business";
 import { getSiteUrl } from "@/lib/supabase/config";
 
 const siteName = businessInfo.name;
-const defaultDescription =
-  "Tony Lucca is a hair stylist and men's grooming specialist inside Salon Boutique in The Colony, TX. Classic cuts, fades, beard trims, and styling, with easy online booking through Square.";
+const defaultDescription = `${businessInfo.publicPerson} is a hair stylist and men's grooming specialist inside Salon Boutique in The Colony, TX. Classic cuts, fades, beard trims, and styling, with easy online booking through Square.`;
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -19,7 +18,7 @@ export const defaultMetadata: Metadata = {
     "men's grooming The Colony",
     "barber The Colony TX",
     "beard trim The Colony",
-    "Tony Lucca",
+    businessInfo.publicPerson,
     "Lucca's Hair",
     "Salon Boutique",
   ],

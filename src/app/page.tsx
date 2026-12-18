@@ -21,8 +21,7 @@ import { ServiceCarousel } from "@/components/mobile/service-carousel";
 
 export const metadata = createPageMetadata({
   title: "Men's Haircuts & Grooming in The Colony, TX",
-  description:
-    "Book a haircut with Tony Lucca at Lucca's Hair, inside Salon Boutique in The Colony, TX. Classic cuts, fades, beard trims, and styling, with online booking through Square.",
+  description: `Book a haircut with ${businessInfo.publicPerson}, inside Salon Boutique in The Colony, TX. Classic cuts, fades, beard trims, and styling, with online booking through Square.`,
   path: "/",
 });
 
